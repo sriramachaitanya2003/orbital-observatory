@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #faf6f0;
+  --void: #050609;
+  --ink: #0c0d10;
+  --paper: #fbfbfb;
+  --lime: #d9ff00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--lime);
+  color: var(--ink);
+}
+
+.missions-perspective {
+  perspective: 1600px;
+  perspective-origin: 42% 50%;
+}
+
+.lime-cta {
+  background-color: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(217, 255, 0, 0.3);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+.lime-cta:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 18px 44px rgba(217, 255, 0, 0.45);
+  background-color: #cbef00;
+}
+
+@keyframes float-hero {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-hero {
+  animation: float-hero 6.2s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+.float-slow {
+  animation: float-slow 7.4s ease-in-out infinite;
+}
+
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-enter-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-enter-up {
+  animation: hero-enter-up 1.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-enter-prop {
+  animation: hero-enter-fade 1.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-hero,
+  .float-slow,
+  .hero-enter-up,
+  .hero-enter-prop {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(12, 13, 16, 0.28);
+  border-radius: 999px;
+}

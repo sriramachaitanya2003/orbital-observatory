@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE ORBITAL OBSERVATORY — A Window Into The Universe</title>
+    <meta
+      name="description"
+      content="An immersive 3D science & space observatory experience exploring glowing worlds, missions, and deep space."
+    />
+    <link rel="icon" type="image/svg+xml" href="/orbital-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Preload hero cutouts & primary celestial textures for instant first paint -->
+    <link rel="preload" as="image" type="image/webp" href="/assets/earth-albedo.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/sun-albedo.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/telescope-rock-cut.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/satellite-cut.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/armillary-cut.webp" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
